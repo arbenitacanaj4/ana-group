@@ -196,7 +196,7 @@ export const en = {
     banner: 'Explore ScrewFast on GitHub',
     hero: {
       title:
-  'Zgjidhje profesionale për <span class="text-brand-primary dark:text-brand-light">higjienë dhe pastërti.</span>',
+        'Zgjidhje profesionale për <span class="text-brand-primary dark:text-brand-light">higjienë dhe pastërti.</span>',
       subTitle:
         'Produkte higjienike dhe pajisje pastrimi për biznese dhe ambiente të përditshme.',
       primaryBtn: 'Shiko produktet',
