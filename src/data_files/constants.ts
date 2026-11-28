@@ -28,7 +28,7 @@ export const COMPANY = {
   markets,
   marketsLabel: marketList.format(markets.map(market => market.name)),
   marketsLocative: marketList.format(markets.map(market => market.locative)),
-  established: 'Në fillim të vitit 2025',
+  established: 'në vitin 2025',
   address,
   location: [address.city, address.postalCode, address.country].join(', '),
   email: 'Anagroupks71@gmail.com',
@@ -54,5 +54,5 @@ export const COMPANY = {
       icon: 'facebook',
     },
   ],
-  slogan: 'Ana Group – Partneri juaj për higjienë dhe pastërti.',
+  slogan: 'Ana Group - Partneri juaj për higjienë dhe pastërti.',
 } as const;
