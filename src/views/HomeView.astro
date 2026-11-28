@@ -101,7 +101,10 @@ const personalizedWipes = products.find(
     </div>
     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {featuredProducts.map(product => (
-        <CardProduct product={product} />
+        <CardProduct
+          product={product}
+          sizes="(min-width: 1344px) 233px, (min-width: 1024px) calc(25vw - 103px), (min-width: 640px) calc(50vw - 123px), calc(100vw - 116px)"
+        />
       ))}
     </div>
   </section>

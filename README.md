@@ -14,8 +14,6 @@ pnpm build
 pnpm test:smoke
 ```
 
-The production build writes to `dist/`. Set `SITE_URL` in the build environment to the public site origin so canonicals, social metadata, robots.txt, and the sitemap point to the same domain. Local builds use `https://example.com`.
-
 ## Project structure
 
 | Path                                 | Purpose                                                   |
@@ -33,4 +31,6 @@ The production build writes to `dist/`. Set `SITE_URL` in the build environment 
 
 The catalogue uses one Markdown entry per product under `src/content/products/`. Category labels and slugs live in `src/data_files/productCategories.ts`. Product and homepage visuals are supplied marketing imagery. Contact details live in `src/data_files/constants.ts` and are shared by the contact page, footer, and product enquiry links.
 
-See [LICENSE](LICENSE) for the original license.
+Before running `pnpm build` on the host, set `SITE_URL` to the final public HTTPS origin, including the scheme and hostname. Use the origin without a path, query, or fragment. Set it in the hosting project's production build environment and rebuild whenever the public domain changes. Local builds default to `https://example.com`.
+
+Publish the contents of `dist/`, including the copy of the original [MIT license](LICENSE). On the hosted preview, verify that canonical URLs, Open Graph images, the organization logo, `robots.txt`, and the sitemap use the configured origin. Also check HTTPS redirects, response headers and the browser console using the host's security policy.

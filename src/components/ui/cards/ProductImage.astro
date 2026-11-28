@@ -10,7 +10,9 @@ interface Props {
 }
 
 const { src, alt, sizes, priority = false } = Astro.props;
-const widths = [320, 480, 720, 960].filter(width => width < src.width);
+const widths = [240, 320, 480, 640, 720, 960].filter(
+  width => width < src.width
+);
 widths.push(src.width);
 ---
 

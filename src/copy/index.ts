@@ -2,6 +2,7 @@ import { COMPANY } from '@data/constants';
 
 export const copy = {
   site: {
+    homeTitle: 'Ana Group | Produkte higjienike dhe pajisje pastrimi',
     description: `Produkte higjienike, pajisje pastrimi dhe furnizime për mikpritje për biznese dhe individë në ${COMPANY.marketsLocative}.`,
   },
   layout: {

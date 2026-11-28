@@ -8,9 +8,14 @@ import Icon from '@components/ui/icons/Icon.astro';
 interface Props {
   product: CollectionEntry<'products'>;
   heading?: 'h2' | 'h3';
+  sizes?: string;
 }
 
-const { product, heading: Heading = 'h3' } = Astro.props;
+const {
+  product,
+  heading: Heading = 'h3',
+  sizes = '(min-width: 1344px) 331px, (min-width: 1024px) calc(33.33vw - 117px), (min-width: 640px) calc(50vw - 114px), calc(100vw - 114px)',
+} = Astro.props;
 const { title, category, image, imageAlt } = product.data;
 ---
 
@@ -19,11 +24,7 @@ const { title, category, image, imageAlt } = product.data;
   data-astro-prefetch
   class="group block h-full rounded-xl border border-brand-light/35 bg-white p-3 transition-colors hover:border-brand-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent dark:border-neutral-700 dark:bg-neutral-900 dark:hover:border-brand-light dark:focus-visible:outline-brand-light"
 >
-  <ProductImage
-    src={image}
-    alt={imageAlt}
-    sizes="(min-width: 1280px) 390px, (min-width: 1024px) 28vw, (min-width: 640px) 43vw, 92vw"
-  />
+  <ProductImage src={image} alt={imageAlt} sizes={`auto, ${sizes}`} />
   <div class="flex items-end justify-between gap-3 px-2 py-4">
     <div>
       <p class="text-sm text-neutral-600 dark:text-neutral-400">

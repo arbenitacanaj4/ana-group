@@ -43,6 +43,8 @@ const MIME = {
   '.ico': 'image/x-icon',
   '.avif': 'image/avif',
   '.webp': 'image/webp',
+  '.jpeg': 'image/jpeg',
+  '.jpg': 'image/jpeg',
   '.png': 'image/png',
 };
 
@@ -140,9 +142,15 @@ function assertContactDetails(region, label) {
 }
 
 try {
+  assert.deepEqual(
+    await readFile(resolve(DIST, 'LICENSE')),
+    await readFile(new URL('../LICENSE', import.meta.url)),
+    'The standalone build includes the original license'
+  );
   const canonicals = [];
   for (const path of routes) {
     const html = await (await request(path)).text();
+    assert.match(html, /<head>\s*<meta charset="utf-8"\s*\/?\s*>/i, path);
     assert.match(html, /<html lang="sq"/, path);
     assert.ok(!html.includes('hreflang='), path);
     const canonical = html.match(/rel="canonical" href="([^"]+)"/)?.[1];
@@ -181,6 +189,10 @@ try {
     }
 
     if (path === '/') {
+      assert.match(
+        html,
+        /<title>Ana Group \| Produkte higjienike dhe pajisje pastrimi<\/title>/
+      );
       const sections = [
         'kategorite',
         'rreth-nesh',
@@ -258,8 +270,12 @@ try {
         /<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/
       )?.[1];
       assert.ok(jsonLd, 'Homepage structured data');
+      const organization = JSON.parse(jsonLd).about;
+      const logo = new URL(organization.logo);
+      assert.equal(logo.origin, new URL(canonical).origin);
+      await request(logo.pathname);
       assert.deepEqual(
-        JSON.parse(jsonLd).about.sameAs,
+        organization.sameAs,
         expectedContactLinks
           .filter(link => link.external)
           .map(link => link.href)
@@ -279,6 +295,11 @@ try {
     }
     if (path === '/products/') {
       assert.ok(html.includes('id="catalogue-category"'), 'Catalogue filter');
+      assert.match(
+        html,
+        /<div id="catalogue-filter" class="[^"]+">/,
+        'Catalogue filter space is present in the initial HTML'
+      );
       assert.equal(
         Array.from(html.matchAll(/data-product-category=/g)).length,
         products.length
@@ -324,7 +345,9 @@ try {
         social?.includes(catalogueImages.get(path)),
         'Product Open Graph image: ' + path
       );
-      await request(new URL(social).pathname);
+      assert.match(html, /content="image\/jpeg" property="og:image:type"/);
+      const preview = await request(new URL(social).pathname);
+      assert.equal(preview.headers.get('content-type'), 'image/jpeg');
     }
     if (path === '/contact/') {
       const main = html.match(/<main\b[\s\S]*?<\/main>/)?.[0];

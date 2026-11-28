@@ -43,3 +43,5 @@ await Promise.all(
     await fs.writeFile(file, html);
   })
 );
+
+await fs.copyFile(new URL('./LICENSE', import.meta.url), `${path}/LICENSE`);

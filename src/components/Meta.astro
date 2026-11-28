@@ -24,7 +24,9 @@ const socialImageRes = await getImage({
   src: socialSource,
   width: socialWidth,
   height: socialHeight,
-  format: 'png',
+  format: 'jpeg',
+  quality: 82,
+  background: '#ffffff',
 });
 const socialImage = new URL(socialImageRes.src, metadata.canonical).href;
 const jsonLd = metadata.product
@@ -39,10 +41,10 @@ const appleTouchIcon = await getImage({
 });
 ---
 
+<meta charset="utf-8" />
 <title>{metadata.title}</title>
 {/* JSON-LD structured data: https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data */}
 <script type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
-<meta charset="utf-8" />
 <meta content={metadata.description} name="description" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <link rel="canonical" href={metadata.canonical} />
@@ -58,7 +60,7 @@ const appleTouchIcon = await getImage({
 <meta property="og:image" content={socialImage} />
 <meta content={String(socialWidth)} property="og:image:width" />
 <meta content={String(socialHeight)} property="og:image:height" />
-<meta content="image/png" property="og:image:type" />
+<meta content="image/jpeg" property="og:image:type" />
 {metadata.product && (
   <meta property="og:image:alt" content={metadata.product.alt} />
 )}

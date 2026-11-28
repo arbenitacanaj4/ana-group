@@ -1,6 +1,7 @@
 import type { ImageMetadata } from 'astro';
 import { COMPANY, SITE } from '@data/constants';
 import { copy } from '@/copy';
+import logo from '@images/ana-group-logo.webp';
 
 export interface ProductMetadata {
   image: ImageMetadata;
@@ -25,7 +26,7 @@ export function buildPageMetadata({
   product,
   noIndex = false,
 }: PageMetadataInput) {
-  const pageTitle = title ? title + ' | ' + SITE.title : SITE.title;
+  const pageTitle = title ? title + ' | ' + SITE.title : copy.site.homeTitle;
   const canonical = new URL(url.pathname, url.origin).href;
 
   return {
@@ -56,6 +57,7 @@ export function buildPageMetadata({
           '@type': 'Organization',
           name: SITE.title,
           url: canonical,
+          logo: new URL(logo.src, canonical).href,
           email: COMPANY.email,
           telephone: COMPANY.phones.map(phone => phone.number),
           areaServed: COMPANY.markets.map(({ name }) => ({
