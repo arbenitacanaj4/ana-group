@@ -51,7 +51,7 @@ interface PricingSectionProps {
         <h3 class="text-2xl font-bold text-neutral-100 sm:text-3xl">
           {pricing.starterKit.name}
         </h3>
-        <p class="text-indigo-300">{pricing.starterKit.description}</p>
+        <p class="text-brand-light">{pricing.starterKit.description}</p>
       </div>
 
       <div class="mb-4">
@@ -61,7 +61,7 @@ interface PricingSectionProps {
         <span class="text-lg font-bold text-neutral-300">
           {pricing.starterKit.cents}
         </span>
-        <span class="ms-3 text-sm text-indigo-200">
+        <span class="ms-3 text-sm text-brand-light">
           {pricing.starterKit.billingFrequency}
         </span>
       </div>
@@ -78,41 +78,41 @@ interface PricingSectionProps {
       {/* CTA for purchasing the product */}
       <a
         href={pricing.starterKit.purchaseLink}
-        class="block rounded-lg bg-orange-400 px-8 py-3 text-center text-sm font-bold text-neutral-50 ring-orange-300 outline-hidden transition duration-100 hover:bg-orange-500 focus-visible:ring-3 active:bg-orange-500 md:text-base"
+        class="block rounded-lg bg-brand-light px-8 py-3 text-center text-sm font-bold text-brand-primary ring-brand-light ring-offset-2 ring-offset-gray-800 outline-hidden transition duration-100 hover:bg-brand-light/90 focus-visible:ring-3 active:bg-brand-light/90 md:text-base"
       >
         {pricing.starterKit.purchaseBtnTitle}
       </a>
     </div>
     {/* Professional Toolbox product details */}
-    <div class="w-full rounded-xl bg-linear-to-tr from-[#FF512F] to-[#F09819] p-6 shadow-xl sm:w-1/2 sm:p-8">
+    <div class="w-full rounded-xl bg-brand-primary bg-linear-to-tr from-brand-primary to-brand-accent/75 p-6 shadow-xl sm:w-1/2 sm:p-8">
       <div class="mb-4 flex flex-col items-start justify-between gap-4 lg:flex-row">
         <div>
-          <h3 class="text-2xl font-bold text-neutral-100 sm:text-3xl">
+          <h3 class="text-2xl font-bold text-white sm:text-3xl">
             {pricing.professionalToolbox.name}
           </h3>
-          <p class="text-orange-200">
+          <p class="text-white">
             {pricing.professionalToolbox.description}
           </p>
         </div>
 
-        <span class="bg-opacity-50 order-first inline-block rounded-full bg-orange-200/60 px-3 py-1 text-center text-xs font-bold tracking-wider text-orange-600 uppercase lg:order-none">
+        <span class="order-first inline-block rounded-full bg-brand-light px-3 py-1 text-center text-xs font-bold tracking-wider text-brand-primary uppercase lg:order-none">
           {pricing.badge}
         </span>
       </div>
 
       <div class="mb-4">
-        <span class="text-6xl font-bold text-neutral-100">
+        <span class="text-6xl font-bold text-white">
           {pricing.professionalToolbox.price}
         </span>
-        <span class="text-lg font-bold text-orange-100">
+        <span class="text-lg font-bold text-white">
           {pricing.professionalToolbox.cents}
         </span>
-        <span class="ms-3 text-orange-200">
+        <span class="ms-3 text-white">
           {pricing.professionalToolbox.billingFrequency}
         </span>
       </div>
       {/* Features list - automatically created by mapping over `features` array */}
-      <ul class="mb-6 space-y-2 text-orange-100">
+      <ul class="mb-6 space-y-2 text-white">
         {pricing.professionalToolbox.features.map((feature: string) => (
           <li class="flex items-center gap-1.5">
             <Icon name="checkCircle" class="h-5 w-5 shrink-0" />
@@ -124,7 +124,7 @@ interface PricingSectionProps {
       {/* CTA for purchasing the product */}
       <a
         href={pricing.professionalToolbox.purchaseLink}
-        class="bg-opacity-50 block rounded-lg bg-neutral-100 px-8 py-3 text-center text-sm font-bold text-neutral-800 ring-orange-300 outline-hidden transition duration-300 hover:bg-white focus-visible:ring-3 active:bg-neutral-200 md:text-base"
+        class="block rounded-lg bg-brand-surface px-8 py-3 text-center text-sm font-bold text-brand-primary ring-white ring-offset-2 ring-offset-brand-primary outline-hidden transition duration-300 hover:bg-white focus-visible:ring-3 active:bg-brand-light md:text-base"
       >
         {pricing.professionalToolbox.purchaseBtnTitle}
       </a>

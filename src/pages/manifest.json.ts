@@ -1,5 +1,6 @@
 import type { APIRoute, ImageMetadata } from 'astro';
 import { getImage } from 'astro:assets';
+import { SITE } from '@data/constants';
 import icon from '@images/icon.png';
 import maskableIcon from '@images/icon-maskable.png';
 
@@ -50,7 +51,7 @@ export const GET: APIRoute = async () => {
     display: 'minimal-ui',
     id: '/',
     start_url: '/',
-    theme_color: '#FFEDD5',
+    theme_color: SITE.themeColor,
     background_color: '#262626',
   };
 

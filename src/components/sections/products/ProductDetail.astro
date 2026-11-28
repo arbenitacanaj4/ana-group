@@ -33,7 +33,7 @@ const { copy: t } = Astro.locals;
       </h1>
       <p
         data-pd="meta"
-        class="mt-2 text-lg font-medium text-orange-400 dark:text-orange-300"
+        class="mt-2 text-lg font-medium text-brand-primary dark:text-brand-light"
       >
         {product.data.description}
       </p>
@@ -336,7 +336,7 @@ const { copy: t } = Astro.locals;
     changeHeadingStyle(
       btn,
       ['text-neutral-800', 'dark:text-neutral-200'],
-      ['text-orange-400', 'dark:text-orange-300']
+      ['text-brand-primary', 'dark:text-brand-light']
     );
   }
 
@@ -350,7 +350,7 @@ const { copy: t } = Astro.locals;
 
     changeHeadingStyle(
       button,
-      ['text-orange-400', 'dark:text-orange-300'],
+      ['text-brand-primary', 'dark:text-brand-light'],
       ['text-neutral-800', 'dark:text-neutral-200']
     );
   }
@@ -409,7 +409,7 @@ const { copy: t } = Astro.locals;
   if (tabButtons.length > 0) {
     changeHeadingStyle(
       tabButtons[0],
-      ['text-orange-400', 'dark:text-orange-300'],
+      ['text-brand-primary', 'dark:text-brand-light'],
       []
     );
   }

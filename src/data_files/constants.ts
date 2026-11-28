@@ -9,6 +9,8 @@ export const SITE = {
     'ScrewFast offers top-tier hardware tools and expert construction services to meet all your project needs.',
   url: 'https://screwfast.uk',
   author: 'Emil Gulamov',
+  // Browser metadata requires a literal color. Match brand-primary in brand.css.
+  themeColor: '#103654',
 };
 
 // Per-locale titles, descriptions and Open Graph text live in `src/copy/`;

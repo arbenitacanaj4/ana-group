@@ -196,11 +196,11 @@ export const en = {
     banner: 'Explore ScrewFast on GitHub',
     hero: {
       title:
-        'Equip Your Projects with <span class="text-yellow-500 dark:text-yellow-400">ScrewFast</span>',
+  'Zgjidhje profesionale për <span class="text-brand-primary dark:text-brand-light">higjienë dhe pastërti.</span>',
       subTitle:
-        'Top-quality hardware tools and expert construction services for every project need.',
-      primaryBtn: 'Start Exploring',
-      secondaryBtn: 'Contact Sales Team',
+        'Produkte higjienike dhe pajisje pastrimi për biznese dhe ambiente të përditshme.',
+      primaryBtn: 'Shiko produktet',
+      secondaryBtn: 'Na kontaktoni',
       rating: '<span class="font-bold">4.8</span> / 5',
       reviews: 'From Over <span class="font-bold">12.8k</span> Reviews',
       imageAlt:
@@ -218,7 +218,7 @@ export const en = {
     },
     featuresNavs: {
       title:
-        'Customize <span class="text-yellow-500 dark:text-yellow-400">ScrewFast</span>\'s offerings to perfectly suit your hardware and construction needs.',
+        'Customize <span class="text-brand-primary dark:text-brand-light">ScrewFast</span>\'s offerings to perfectly suit your hardware and construction needs.',
       tabs: {
         tools: {
           heading: 'Cutting-Edge Tools',

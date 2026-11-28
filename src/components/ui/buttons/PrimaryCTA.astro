@@ -9,27 +9,28 @@ import Icon from '@components/ui/icons/Icon.astro';
 interface Props {
   title?: string;
   url?: string;
-  /** `orange` (default) or the yellow brand button. */
-  variant?: 'orange' | 'yellow';
+  /** `solid` is the default. `orange` and `yellow` are legacy aliases. */
+  variant?: 'solid' | 'soft' | 'orange' | 'yellow';
   noArrow?: boolean;
   [attribute: string]: unknown;
 }
 
-const { title, url, variant = 'orange', noArrow, ...rest } = Astro.props;
+const { title, url, variant = 'solid', noArrow, ...rest } = Astro.props;
 
 const variants = {
-  orange:
-    'text-neutral-50 bg-orange-400 hover:bg-orange-500 active:bg-orange-500',
-  yellow: 'text-neutral-800 bg-yellow-400 hover:bg-yellow-500',
+  solid:
+    'bg-brand-primary text-white dark:bg-brand-light dark:text-brand-primary hover:bg-brand-primary/90 active:bg-brand-primary/90 dark:hover:bg-brand-light/90 dark:active:bg-brand-light/90',
+  soft:
+    'bg-brand-light/45 text-brand-primary hover:bg-brand-light/60 active:bg-brand-light/60 dark:bg-brand-light/15 dark:text-brand-surface dark:hover:bg-brand-light/25 dark:active:bg-brand-light/25',
 };
 
 const classes = [
-  'group inline-flex items-center justify-center gap-x-2 rounded-lg px-4 py-3 text-sm font-bold ring-zinc-500 transition duration-300 focus-visible:ring-3 outline-hidden',
+  'group inline-flex items-center justify-center gap-x-2 rounded-lg px-4 py-3 text-sm font-bold ring-brand-accent transition duration-300 focus-visible:ring-3 focus-visible:ring-offset-2 ring-offset-brand-surface dark:ring-offset-neutral-800 outline-hidden',
   'border border-transparent',
-  variants[variant],
+  variants[variant === 'soft' || variant === 'yellow' ? 'soft' : 'solid'],
   'disabled:pointer-events-none disabled:opacity-50 dark:focus:outline-hidden',
   '2xl:text-base',
-  'dark:ring-zinc-200',
+  'dark:ring-brand-light',
 ].join(' ');
 
 const Element = url ? 'a' : 'button';

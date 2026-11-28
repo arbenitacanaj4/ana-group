@@ -24,13 +24,13 @@ interface Props {
       name="email"
       required
       autocomplete="email"
-      class="block w-full rounded-lg border-transparent bg-neutral-100 px-4 py-3 text-sm text-neutral-600 caret-orange-400 focus:border-orange-400 focus:ring-orange-400 disabled:pointer-events-none disabled:opacity-50 dark:border-transparent dark:bg-neutral-700 dark:text-gray-300 dark:placeholder:text-neutral-300"
+      class="block w-full rounded-lg border-transparent bg-neutral-100 px-4 py-3 text-sm text-neutral-600 caret-brand-accent focus:border-brand-accent focus:ring-brand-accent disabled:pointer-events-none disabled:opacity-50 dark:caret-brand-light dark:bg-neutral-700 dark:focus:border-brand-light dark:focus:ring-brand-light dark:text-gray-300 dark:placeholder:text-neutral-300"
       placeholder={t.forms.emailPlaceholder}
     />
   </div>
   <button
     type="submit"
-    class="inline-flex w-full items-center justify-center gap-x-2 rounded-lg border border-transparent bg-orange-400 p-3 text-sm font-bold whitespace-nowrap text-neutral-50 ring-zinc-500 outline-hidden transition duration-300 hover:bg-orange-500 focus-visible:ring-3 disabled:pointer-events-none disabled:opacity-50 sm:w-auto dark:ring-zinc-200 dark:focus:ring-1 dark:focus:outline-hidden"
+    class="inline-flex w-full items-center justify-center gap-x-2 rounded-lg border border-transparent p-3 text-sm font-bold whitespace-nowrap bg-brand-primary text-white dark:bg-brand-light dark:text-brand-primary ring-brand-accent outline-hidden transition duration-300 hover:bg-brand-primary/90 active:bg-brand-primary/90 dark:hover:bg-brand-light/90 dark:active:bg-brand-light/90 focus-visible:ring-3 focus-visible:ring-offset-2 ring-offset-brand-surface dark:ring-offset-neutral-800 disabled:pointer-events-none disabled:opacity-50 sm:w-auto dark:ring-brand-light dark:focus:outline-hidden"
   >
     {title}
   </button>
