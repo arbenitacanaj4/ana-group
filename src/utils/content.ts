@@ -6,5 +6,7 @@ export function productPath(product: CollectionEntry<'products'>): string {
 
 export async function getProducts() {
   const products = await getCollection('products');
-  return products.sort((a, b) => a.data.main.id - b.data.main.id);
+  return products.sort((a, b) =>
+    a.data.title.localeCompare(b.data.title, 'sq')
+  );
 }

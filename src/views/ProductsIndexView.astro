@@ -1,29 +1,116 @@
 ---
 import MainLayout from '@/layouts/MainLayout.astro';
 import CardProduct from '@components/ui/cards/CardProduct.astro';
+import PrimaryCTA from '@components/ui/buttons/PrimaryCTA.astro';
 import { getProducts } from '@utils/content';
+import { productCategories, productCategoryIds } from '@data/productCategories';
 import { copy } from '@/copy';
 
 const products = await getProducts();
-const { title, description, sampleNotice } = copy.products;
+const { title, description, filter, all, empty } = copy.products;
 ---
 
 <MainLayout title={title} description={description}>
-  <div class="mx-auto max-w-[85rem] px-4 py-10 sm:px-6 lg:px-8 lg:py-14 2xl:max-w-full">
-    <div class="mb-4 sm:mb-8 md:mb-12">
-      <h1 class="text-2xl font-bold tracking-tight text-balance text-neutral-800 md:text-4xl md:leading-tight dark:text-neutral-200">
-        {title}
-      </h1>
-      <p class="mt-2 text-neutral-600 dark:text-neutral-400">{sampleNotice}</p>
+  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-20">
+    <h1 class="text-4xl font-bold tracking-tight text-brand-primary sm:text-5xl dark:text-white">
+      {title}
+    </h1>
+    <p class="mt-4 max-w-2xl text-lg text-pretty text-neutral-700 dark:text-neutral-300">
+      {description}
+    </p>
+    <div class="mt-6">
+      <PrimaryCTA title={copy.contact.heading} url="/contact/" />
     </div>
-    {/* Products alternate small / wide / wide / small so every row fills the 3-column grid. */}
-    <section class="grid grid-cols-1 gap-4 sm:grid-cols-3 md:gap-6 xl:gap-8">
-      {products.map((product, index) => (
-        <CardProduct
-          product={product}
-          wide={index % 4 === 1 || index % 4 === 2}
-        />
+
+    <div
+      id="catalogue-filter"
+      hidden
+      class="my-7 border-y border-brand-light/40 py-5"
+    >
+      <label
+        class="block text-sm font-semibold text-brand-primary dark:text-white"
+        for="catalogue-category"
+      >
+        {filter}
+      </label>
+      <select
+        id="catalogue-category"
+        class="mt-2 w-full max-w-xs rounded-md border-brand-accent bg-white text-brand-primary focus:border-brand-accent focus:ring-brand-accent dark:border-brand-light dark:bg-neutral-900 dark:text-white"
+      >
+        <option value="">{all}</option>
+        {productCategoryIds.map(id => (
+          <option value={id}>{productCategories[id].title}</option>
+        ))}
+      </select>
+      <span
+        id="catalogue-count"
+        role="status"
+        class="mt-3 block text-sm text-neutral-600 dark:text-neutral-400"
+        data-label={copy.products.results}
+      ></span>
+    </div>
+
+    <p
+      id="catalogue-empty"
+      class="mt-7 text-neutral-700 dark:text-neutral-300"
+      hidden={products.length > 0}
+    >
+      {empty}
+    </p>
+    <ul
+      class="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6"
+      aria-label={title}
+    >
+      {products.map(product => (
+        <li data-product-category={product.data.category}>
+          <CardProduct product={product} heading="h2" />
+        </li>
       ))}
-    </section>
-  </div>
+    </ul>
+  </section>
 </MainLayout>
+
+<script>
+  const control = document.querySelector<HTMLSelectElement>(
+    '#catalogue-category'
+  );
+  const filterPanel = document.getElementById('catalogue-filter');
+  const count = document.getElementById('catalogue-count');
+  const empty = document.getElementById('catalogue-empty');
+  const cards = document.querySelectorAll<HTMLElement>(
+    '[data-product-category]'
+  );
+
+  if (control && filterPanel && count && empty && cards.length) {
+    const initialCategory = new URLSearchParams(location.search).get(
+      'kategori'
+    );
+    if (
+      Array.from(control.options).some(
+        option => option.value === initialCategory
+      )
+    ) {
+      control.value = initialCategory ?? '';
+    }
+    const update = (category: string) => {
+      let shown = 0;
+      for (const card of cards) {
+        const visible = !category || card.dataset.productCategory === category;
+        card.hidden = !visible;
+        if (visible) shown++;
+      }
+      empty.hidden = shown > 0;
+      count.textContent = (count.dataset.label ?? '') + ' ' + shown;
+    };
+
+    filterPanel.hidden = false;
+    update(control.value);
+    control.addEventListener('change', () => {
+      update(control.value);
+      const url = new URL(location.href);
+      if (control.value) url.searchParams.set('kategori', control.value);
+      else url.searchParams.delete('kategori');
+      history.replaceState(null, '', url);
+    });
+  }
+</script>

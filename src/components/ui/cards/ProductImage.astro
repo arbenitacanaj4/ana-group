@@ -1,0 +1,28 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  sizes: string;
+  priority?: boolean;
+}
+
+const { src, alt, sizes, priority = false } = Astro.props;
+const widths = [320, 480, 720, 960].filter(width => width < src.width);
+widths.push(src.width);
+---
+
+<div class="aspect-[4/3] overflow-hidden rounded-lg bg-brand-surface p-3 sm:p-4">
+  <Image
+    src={src}
+    alt={alt}
+    widths={widths}
+    sizes={sizes}
+    format="webp"
+    loading={priority ? 'eager' : 'lazy'}
+    fetchpriority={priority ? 'high' : undefined}
+    class="size-full object-contain"
+  />
+</div>

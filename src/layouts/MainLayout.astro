@@ -4,13 +4,13 @@ import Navbar from '@components/sections/navbar&footer/Navbar.astro';
 import FooterSection from '@components/sections/navbar&footer/FooterSection.astro';
 import { SITE } from '@data/constants';
 import { copy } from '@/copy';
-import { buildPageMetadata } from '@utils/metadata';
+import { buildPageMetadata, type ProductMetadata } from '@utils/metadata';
 import '@styles/global.css';
 
 interface Props {
   title?: string;
   description?: string;
-  product?: boolean;
+  product?: ProductMetadata;
   noIndex?: boolean;
   hideFooter?: boolean;
 }

@@ -5,12 +5,23 @@ import { extname, isAbsolute, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
-const entries = await readdir(
-  new URL('../src/content/products/', import.meta.url)
+const catalogueDirectory = new URL('../src/content/products/', import.meta.url);
+const entries = (await readdir(catalogueDirectory)).filter(name =>
+  name.endsWith('.md')
 );
-const products = entries
-  .filter(name => name.endsWith('.md'))
-  .map(name => `/products/${name.slice(0, -3)}/`);
+const catalogueImages = new Map(
+  await Promise.all(
+    entries.map(async name => {
+      const entry = await readFile(new URL(name, catalogueDirectory), 'utf8');
+      const image = entry.match(
+        /^image: .*?images[/]products[/]([a-z0-9-]+)[.]webp/m
+      )?.[1];
+      assert.ok(image, 'Product image filename: ' + name);
+      return ['/products/' + name.slice(0, -3) + '/', image];
+    })
+  )
+);
+const products = [...catalogueImages.keys()];
 assert.ok(products.length > 0, 'The catalogue should contain product routes');
 
 const navigation = new Map([
@@ -81,6 +92,53 @@ const request = async (path, status = 200) => {
 const xmlLocations = text =>
   Array.from(text.matchAll(/<loc>([^<]+)<\/loc>/g), match => match[1]);
 
+const expectedContactLinks = [
+  { href: 'tel:+38344106080', text: '+383 44 106 080' },
+  { href: 'tel:+38344984839', text: '+383 44 984 839' },
+  { href: 'mailto:Anagroupks71@gmail.com', text: 'Anagroupks71@gmail.com' },
+  {
+    href: 'https://www.instagram.com/ana_group_ks/',
+    text: '@ana_group_ks',
+    external: true,
+  },
+  {
+    href: 'https://www.facebook.com/p/Ana-Group-61574732858068/',
+    text: 'Ana Group',
+    external: true,
+  },
+];
+
+function assertContactDetails(region, label) {
+  assert.ok(region, label);
+  for (const title of [
+    'Telefoni',
+    'Telefoni alternativ',
+    'Email',
+    'Instagram',
+    'Facebook',
+    'Lokacioni',
+  ]) {
+    assert.ok(region.includes('>' + title + '</span>'), label + ': ' + title);
+  }
+  const links = [...region.matchAll(/<a\b([^>]+)>([\s\S]*?)<\/a>/g)];
+  for (const { href, text, external } of expectedContactLinks) {
+    const link = links.find(([, attributes]) =>
+      attributes.includes('href="' + href + '"')
+    );
+    assert.ok(link, label + ': ' + href);
+    assert.equal(link[2].trim(), text, label + ': ' + href);
+    if (external) {
+      assert.match(link[1], /\btarget="_blank"/, label + ': ' + href);
+      assert.match(
+        link[1],
+        /\brel="[^"]*\bnoopener\b[^"]*"/,
+        label + ': ' + href
+      );
+    }
+  }
+  assert.match(region, /Ferizaj, 70000, Kosovë/, label);
+}
+
 try {
   const canonicals = [];
   for (const path of routes) {
@@ -91,6 +149,9 @@ try {
     assert.ok(canonical, path);
     assert.equal(new URL(canonical).pathname, path);
     canonicals.push(canonical);
+    assert.doesNotMatch(html, /<form\b/i, path + ': contact forms removed');
+    const footer = html.match(/<footer\b[\s\S]*?<\/footer>/)?.[0];
+    assertContactDetails(footer, path + ' footer');
 
     const header = html.match(/<header[\s\S]*?<\/header>/)?.[0];
     assert.ok(header?.includes('id="primary-navigation"'), path);
@@ -124,6 +185,7 @@ try {
         'kategorite',
         'rreth-nesh',
         'produktet',
+        'faculeta',
         'industrite',
         'pikat-e-forta',
         'kontakti',
@@ -162,32 +224,111 @@ try {
       ).filter(
         src =>
           src.endsWith('.avif') &&
-          /hygiene-supplies|hospitality-interior/.test(src)
+          /dispenser-installation|professional-washroom|custom-wet-wipes/.test(
+            src
+          )
       );
-      assert.equal(images.length, 2, 'Homepage editorial images');
+      assert.equal(images.length, 3, 'Homepage editorial images');
       for (const image of images) await request(image);
+      const hero = html.match(
+        /src="([^"]*product-composition[^"]*\.webp)"/
+      )?.[1];
+      assert.ok(hero, 'Ana Group hero image');
+      const heroTag = html.match(
+        /<img\b[^>]*src="[^"]*product-composition[^"]*"[^>]*>/
+      )?.[0];
+      assert.ok(heroTag, 'Ana Group hero image markup');
+      assert.doesNotMatch(
+        heroTag,
+        /\bmask-/,
+        'Hero uses the original transparency'
+      );
+      assert.match(html, /Kosovë, Shqipëri dhe Maqedoni të Veriut/);
+      assert.match(html, /Dispenser automatik për higjienën e duarve/);
+      await request(hero);
+      assert.ok(
+        html.includes('"@type":"Organization"'),
+        'Organization structured data'
+      );
+      const contactSection = html.match(
+        /<section\b[^>]*id="kontakti"[^>]*>[\s\S]*?<\/section>/
+      )?.[0];
+      assertContactDetails(contactSection, 'Homepage contact section');
+      const jsonLd = html.match(
+        /<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/
+      )?.[1];
+      assert.ok(jsonLd, 'Homepage structured data');
+      assert.deepEqual(
+        JSON.parse(jsonLd).about.sameAs,
+        expectedContactLinks
+          .filter(link => link.external)
+          .map(link => link.href)
+      );
     }
 
+    assert.doesNotMatch(html, /ScrewFast|Pamje ilustruese/i, path);
+    assert.doesNotMatch(
+      html,
+      /Dispenser për letër duarsh|Dispenser automatik për shkumë/,
+      path
+    );
+    if (path === '/about/') {
+      assert.match(html, /Kosovë, Shqipëri dhe Maqedoni e Veriut/);
+      assert.match(html, /Ferizaj, Kosovë/);
+      assert.match(html, /Maqedoni të Veriut/);
+    }
     if (path === '/products/') {
+      assert.ok(html.includes('id="catalogue-category"'), 'Catalogue filter');
+      assert.equal(
+        Array.from(html.matchAll(/data-product-category=/g)).length,
+        products.length
+      );
+      assert.match(html, /Dispenser për faculeta/);
+      assert.match(html, /Dispenser automatik për higjienën e duarve/);
       for (const product of products)
         assert.ok(html.includes(`href="${product}"`), product);
     }
     if (products.includes(path)) {
+      assert.doesNotMatch(html, />\s*Përdorimi\s*<\//, path);
+      if (path === '/products/dispenser-per-leter-duarsh/')
+        assert.match(html, /Dispenser për faculeta [|] Ana Group/);
+      if (path === '/products/dispenser-automatik-per-shkume/')
+        assert.match(
+          html,
+          /Dispenser automatik për higjienën e duarve [|] Ana Group/
+        );
       assert.ok(
         html.includes('"@type":"Product"') &&
           html.includes('id="product-detail-body"'),
         path
       );
-      const image = html.match(/src="([^" ]+\.avif)"/)?.[1];
-      assert.ok(image, path);
-      await request(image);
-    }
-    if (path === '/contact/') {
-      assert.ok(
-        html.includes('data-demo-form') && html.includes('data-demo-status'),
+      assert.match(
+        html,
+        /href="mailto:Anagroupks71@gmail[.]com[?]subject=/,
         path
       );
-      assert.match(html, /Mesazhet nuk dërgohen/);
+      assert.ok(html.includes('href="/products/?kategori='), path);
+      const imageTag = Array.from(
+        html.matchAll(/<img[^>]+>/g),
+        match => match[0]
+      ).find(tag => tag.includes('object-contain'));
+      const image = imageTag?.match(/src="([^"]+)"/)?.[1];
+      assert.ok(image, path);
+      assert.ok(
+        image.endsWith('.webp') && image.includes(catalogueImages.get(path)),
+        path
+      );
+      await request(image);
+      const social = html.match(/property="og:image" content="([^"]+)"/)?.[1];
+      assert.ok(
+        social?.includes(catalogueImages.get(path)),
+        'Product Open Graph image: ' + path
+      );
+      await request(new URL(social).pathname);
+    }
+    if (path === '/contact/') {
+      const main = html.match(/<main\b[\s\S]*?<\/main>/)?.[0];
+      assertContactDetails(main, 'Contact page');
     }
     console.log(`OK ${path}`);
   }
@@ -198,6 +339,10 @@ try {
     '/welcome-to-docs/',
     '/blog/',
     '/insights/insight-1/',
+    '/products/item-a765/',
+    '/products/item-b203/',
+    '/products/item-f303/',
+    '/products/item-t845/',
   ]) {
     const fallback = await (await request(path, 404)).text();
     assert.match(fallback, /Faqja nuk u gjet/);

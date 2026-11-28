@@ -18,6 +18,70 @@ export interface IconDefinition {
 }
 
 export const Icons = {
+  facebook: {
+    paths: [
+      {
+        d: 'M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z',
+      },
+    ],
+    viewBox: '0 0 24 24',
+    fill: 'currentColor',
+  },
+  mapPin: {
+    paths: [
+      {
+        d: 'M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',
+      },
+      {
+        d: 'M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z',
+      },
+    ],
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    strokeWidth: '1.5',
+    strokeLinecap: 'round',
+    strokeLinejoin: 'round',
+    stroke: 'currentColor',
+  },
+  phone: {
+    paths: [
+      {
+        d: 'M6.6 3H4.5A1.5 1.5 0 0 0 3 4.5C3 13.61 10.39 21 19.5 21a1.5 1.5 0 0 0 1.5-1.5v-2.1a1.5 1.5 0 0 0-1.03-1.42l-3.1-1.03a1.5 1.5 0 0 0-1.54.36l-1.3 1.3a13 13 0 0 1-6.64-6.64l1.3-1.3a1.5 1.5 0 0 0 .36-1.54L8.02 4.03A1.5 1.5 0 0 0 6.6 3Z',
+      },
+    ],
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    strokeLinecap: 'round',
+    strokeLinejoin: 'round',
+  },
+  email: {
+    paths: [
+      {
+        d: 'M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm-2 2 9 6 9-6',
+      },
+    ],
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    strokeLinecap: 'round',
+    strokeLinejoin: 'round',
+  },
+  instagram: {
+    paths: [
+      {
+        d: 'M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4Zm8.5 9a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0ZM17 7h.01',
+      },
+    ],
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.8',
+    strokeLinecap: 'round',
+    strokeLinejoin: 'round',
+  },
   groups: {
     paths: [
       {

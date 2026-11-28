@@ -2,6 +2,7 @@
 import MainLayout from '@/layouts/MainLayout.astro';
 import ProductDetail from '@components/sections/products/ProductDetail.astro';
 import type { CollectionEntry } from 'astro:content';
+import { productCategories } from '@data/productCategories';
 
 interface Props {
   product: CollectionEntry<'products'>;
@@ -13,7 +14,11 @@ const { product } = Astro.props;
 <MainLayout
   title={product.data.title}
   description={product.data.description}
-  product
+  product={{
+    image: product.data.image,
+    alt: product.data.imageAlt,
+    category: productCategories[product.data.category].title,
+  }}
 >
   <ProductDetail product={product} />
 </MainLayout>

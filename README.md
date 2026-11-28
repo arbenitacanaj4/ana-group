@@ -31,6 +31,6 @@ The production build writes to `dist/`. Set `SITE_URL` in the build environment 
 
 ## Content and deployment
 
-The catalogue contains four sample products. The contact form is a local demonstration and has no delivery endpoint. The current logos, icons, and product photography are template assets.
+The catalogue uses one Markdown entry per product under `src/content/products/`. Category labels and slugs live in `src/data_files/productCategories.ts`. Product and homepage visuals are supplied marketing imagery. Contact details live in `src/data_files/constants.ts` and are shared by the contact page, footer, and product enquiry links.
 
 See [LICENSE](LICENSE) for the original license.

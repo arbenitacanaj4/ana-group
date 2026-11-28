@@ -52,22 +52,16 @@ interface Props {
       )}
     </div>
   </div>
-  {/* Hero Image Section — aspect ratio reserves space before the AVIF loads */}
-  <div class="flex w-full">
-    <div class="aspect-[4067/2576] w-full overflow-hidden">
-      {src && alt && (
-        <Image
-          src={src}
-          alt={alt}
-          class="h-full w-full scale-110 object-cover object-center"
-          draggable={'false'}
-          loading="eager"
-          fetchpriority="high"
-          width={812}
-          height={515}
-          format={'avif'}
-        />
-      )}
-    </div>
-  </div>
+  {src && alt && (
+    <Image
+      src={src}
+      alt={alt}
+      class="mt-4 h-auto w-full object-contain md:mt-0"
+      loading="eager"
+      fetchpriority="high"
+      widths={[480, 768, 1100, 1536]}
+      sizes="(min-width: 1536px) 700px, (min-width: 768px) 46vw, 91vw"
+      format="webp"
+    />
+  )}
 </section>

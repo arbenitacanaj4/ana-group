@@ -1,11 +1,56 @@
 ---
 import MainLayout from '@/layouts/MainLayout.astro';
 import MainSection from '@components/ui/blocks/MainSection.astro';
+import PrimaryCTA from '@components/ui/buttons/PrimaryCTA.astro';
+import { COMPANY } from '@data/constants';
 import { copy } from '@/copy';
 
-const { title, description } = copy.about;
+const { about, contact } = copy;
+const facts = [
+  { label: about.founded, value: COMPANY.established },
+  {
+    label: about.headquarters,
+    value: COMPANY.address.city + ', ' + COMPANY.address.country,
+  },
+  { label: about.markets, value: COMPANY.marketsLabel },
+];
 ---
 
-<MainLayout title={title} description={description}>
-  <MainSection title={title} subTitle={description} />
+<MainLayout title={about.title} description={about.description}>
+  <div class="mx-auto max-w-6xl px-4 pt-12 pb-16 sm:px-6 sm:pt-16 lg:px-8 lg:pt-20">
+    <MainSection title={about.title} subTitle={about.description} />
+
+    <dl class="mt-9 grid divide-y divide-brand-light/40 border-y border-brand-light/40 text-center md:mt-11 md:grid-cols-3 md:divide-x md:divide-y-0 dark:divide-neutral-700 dark:border-neutral-700">
+      {facts.map(({ label, value }) => (
+        <div class="px-4 py-5 md:py-6">
+          <dt class="text-sm font-semibold text-brand-primary dark:text-brand-light">
+            {label}
+          </dt>
+          <dd class="mt-2 text-balance text-neutral-700 dark:text-neutral-300">
+            {value}
+          </dd>
+        </div>
+      ))}
+    </dl>
+
+    <div class="grid gap-x-12 gap-y-8 border-b border-brand-light/40 py-10 md:grid-cols-2 lg:gap-x-16 lg:py-12 dark:border-neutral-700">
+      {about.sections.map(section => (
+        <section class="mx-auto w-full max-w-prose">
+          <h2 class="text-xl font-semibold tracking-tight text-brand-primary sm:text-2xl dark:text-white">
+            {section.title}
+          </h2>
+          <p class="mt-3 leading-relaxed text-pretty text-neutral-700 dark:text-neutral-300">
+            {section.description}
+          </p>
+        </section>
+      ))}
+    </div>
+
+    <div class="mx-auto max-w-2xl pt-9 text-center">
+      <h2 class="mb-5 text-xl font-semibold text-balance text-brand-primary sm:text-2xl dark:text-white">
+        {COMPANY.slogan}
+      </h2>
+      <PrimaryCTA title={contact.heading} url="/contact/" />
+    </div>
+  </div>
 </MainLayout>

@@ -1,7 +1,8 @@
+import { COMPANY } from '@data/constants';
+
 export const copy = {
   site: {
-    description:
-      'Produkte higjienike, pajisje pastrimi dhe furnizime për mikpritje në Kosovë dhe Shqipëri.',
+    description: `Produkte higjienike, pajisje pastrimi dhe furnizime për mikpritje për biznese dhe individë në ${COMPANY.marketsLocative}.`,
   },
   layout: {
     skipToContent: 'Kalo te përmbajtja',
@@ -17,101 +18,119 @@ export const copy = {
         'Produkte higjienike dhe pajisje pastrimi për biznese dhe ambiente të përditshme.',
       primaryBtn: 'Shiko produktet',
       secondaryBtn: 'Na kontaktoni',
-      imageAlt: 'Kuti produktesh me vegla dhe pjesë metalike',
+      imageAlt: 'Dispenserë, një shishe me pompë dhe faculeta Ana Group',
     },
-    categories: {
-      title: 'Kategoritë e produkteve',
-      items: [
-        {
-          icon: 'sparks',
-          title: 'Produkte higjienike',
-          description:
-            'Për higjienën e përditshme dhe kujdesin ndaj sipërfaqeve.',
-        },
-        {
-          icon: 'tools',
-          title: 'Pajisje pastrimi',
-          description: 'Për mirëmbajtjen e ambienteve të punës dhe të banimit.',
-        },
-        {
-          icon: 'house',
-          title: 'Furnizime për mikpritje',
-          description:
-            'Për përgatitjen dhe kujdesin e ambienteve ku priten mysafirë.',
-        },
-      ],
-    },
+    categories: { title: 'Kategoritë e produkteve' },
     introduction: {
       title: 'Njihuni me Ana Group',
+      description: `Ana Group furnizon biznese dhe individë me produkte higjienike, pajisje profesionale pastrimi dhe furnizime për mikpritje në ${COMPANY.marketsLocative}.`,
       link: 'Më shumë rreth nesh',
-      imageAlt: 'Shishe pa etiketë, lecka mikrofibre dhe një furçë pastrimi',
+      imageAlt:
+        'Duart me doreza gjatë montimit të një dispenseri Ana Group në mur',
     },
     featured: {
       title: 'Produkte të përzgjedhura',
       link: 'Shiko të gjitha produktet',
     },
+    wipes: {
+      title: 'Produktet tona. Identiteti juaj.',
+      description:
+        'Faculeta të lagura të personalizuara me logon e biznesit tuaj, të përshtatshme për restorante, kafene, hotele dhe ambiente të tjera mikpritjeje.',
+      detail:
+        'Një detaj i vogël që e bën shërbimin më të dallueshëm për klientët tuaj.',
+      link: 'Kërko personalizim',
+    },
     industries: {
       title: 'Industritë që shërbejmë',
       description:
-        'Shembuj ambientesh ku përdoren produktet e higjienës, pajisjet e pastrimit dhe furnizimet për mikpritje.',
+        'Zgjidhje profesionale për higjienë dhe pastërti, të përshtatura për nevojat e industrive të ndryshme.',
       examples: [
         'Hotele dhe akomodim',
         'Restorante dhe kafene',
         'Zyra dhe ambiente biznesi',
+        'Klinika dhe qendra mjekësore',
       ],
-      imageAlt: 'Holl hoteli me recepsion dhe ulëse blu',
+      imageAlt:
+        'Dispenserë Ana Group pranë lavamanëve në një banjo profesionale',
     },
     strengths: {
       title: 'Çfarë ofron Ana Group',
       items: [
         {
           icon: 'checkCircle',
-          title: 'Furnizime për nevoja të ndryshme',
+          title: 'Cilësi dhe funksionalitet',
           description:
-            'Produkte higjienike, pajisje pastrimi dhe furnizime për mikpritje në një vend.',
+            'Një gamë produktesh për nevoja të ndryshme të higjienës dhe pastrimit.',
         },
         {
           icon: 'groups',
-          title: 'Për biznese dhe individë',
-          description: 'Për ambientet ku punoni, prisni mysafirë ose jetoni.',
+          title: 'Furnizim dhe përkujdesje',
+          description:
+            'Synojmë furnizim të rregullt, çmime konkurruese dhe komunikim të qartë me klientët.',
         },
         {
-          icon: 'earth',
-          title: 'Fokus te Kosova dhe Shqipëria',
-          description: 'Dy tregjet ku përqendrohet oferta e Ana Group.',
+          icon: 'sparks',
+          title: 'Personalizim sipas kërkesës',
+          description:
+            'Faculeta të lagura me logon e biznesit tuaj, si pjesë e bashkëpunimit me klientët.',
         },
       ],
     },
     contact: {
       title: 'Çfarë ju nevojitet për ambientin tuaj?',
-      description: 'Formulari i kontaktit është demonstrues për momentin.',
+      description:
+        'Na telefononi ose na shkruani për të diskutuar produktet dhe mundësitë e personalizimit.',
       link: 'Shko te kontakti',
     },
-    imageCaption: 'Pamje ilustruese',
   } as const,
   about: {
     title: 'Rreth nesh',
-    description:
-      'Ana Group ofron produkte higjienike, pajisje pastrimi dhe furnizime për mikpritje për biznese dhe individë në Kosovë dhe Shqipëri.',
+    description: `Ana Group është kompani me seli në ${COMPANY.address.city}, e themeluar ${COMPANY.established.toLocaleLowerCase('sq')}, e specializuar në furnizimin me produkte higjienike, pajisje profesionale pastrimi dhe furnizime për mikpritje në ${COMPANY.marketsLocative}.`,
+    founded: 'Themeluar',
+    headquarters: 'Selia',
+    markets: 'Tregjet',
+    sections: [
+      {
+        title: 'Bashkëpunime me biznese',
+        description:
+          'Që nga themelimi, Ana Group ka ndërtuar bashkëpunime me partnerë të shumtë, përfshirë restorante, hotele, kafene, klinika dhe biznese të tjera, duke ofruar zgjidhje për nevojat e tyre të higjienës dhe pastrimit.',
+      },
+      {
+        title: 'Gama e produkteve',
+        description:
+          'Katalogu ynë përfshin dispenserë, aromatizues, pajisje profesionale pastrimi dhe furnizime për hoteleri, gastronomi dhe ambiente mjekësore.',
+      },
+      {
+        title: 'Zgjidhje të personalizuara',
+        description:
+          'Ofrojmë faculeta të lagura, të paketuara individualisht dhe të personalizuara me logon e biznesit tuaj.',
+      },
+      {
+        title: 'Vlerat tona',
+        description:
+          'Vlerësojmë cilësinë, funksionalitetin dhe përkujdesjen ndaj klientit. Synojmë furnizim të rregullt, çmime konkurruese dhe bashkëpunime afatgjata.',
+      },
+    ],
   },
   products: {
     title: 'Produktet',
-    description: 'Shfletoni shembujt e produkteve dhe specifikimet e tyre.',
-    sampleNotice: 'Këto produkte janë shembuj nga shablloni.',
+    description:
+      'Shfletoni katalogun e Ana Group sipas kategorisë dhe na kontaktoni për pyetje rreth produkteve.',
+    filter: 'Filtro sipas kategorisë',
+    all: 'Të gjitha kategoritë',
+    results: 'Produkte të shfaqura:',
+    empty: 'Nuk u gjetën produkte për këtë kategori.',
+    enquire: 'Pyet për produktin',
+    enquirySubject: 'Pyetje për produktin:',
   },
   contact: {
     title: 'Kontakti',
-    description: 'Përdorni formularin demonstrues të kontaktit të Ana Group.',
+    description:
+      'Na kontaktoni për produkte, furnizime ose kërkesa për personalizim.',
     heading: 'Na kontaktoni',
-    formTitle: 'Formulari i kontaktit',
-    formNotice: 'Ky formular është demonstrues. Mesazhet nuk dërgohen.',
-    demoMessage: 'Formulari u provua. Mesazhi nuk u dërgua.',
-    firstName: 'Emri',
-    lastName: 'Mbiemri',
-    email: 'Emaili',
-    phone: 'Numri i telefonit',
-    details: 'Mesazhi',
-    send: 'Provo formularin',
+    email: 'Email',
+    location: 'Lokacioni',
+    newTab: 'Hapet në një skedë të re',
   },
   notFound: {
     title: 'Faqja nuk u gjet',

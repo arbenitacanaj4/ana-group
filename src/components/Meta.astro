@@ -1,7 +1,6 @@
 ---
 import { getImage } from 'astro:assets';
 import { OG, SITE } from '@data/constants';
-import faviconSvgSrc from '@images/icon.svg';
 import faviconSrc from '@images/icon.png';
 import type { PageMetadata } from '@utils/metadata';
 
@@ -16,15 +15,22 @@ interface Props {
 
 const { metadata } = Astro.props;
 
+const socialSource = metadata.product?.image ?? OG.image;
+const socialWidth = Math.min(socialSource.width, metadata.product ? 960 : 1200);
+const socialHeight = Math.round(
+  (socialSource.height * socialWidth) / socialSource.width
+);
 const socialImageRes = await getImage({
-  src: OG.image,
-  width: 1200,
-  height: 600,
+  src: socialSource,
+  width: socialWidth,
+  height: socialHeight,
   format: 'png',
 });
 const socialImage = new URL(socialImageRes.src, metadata.canonical).href;
+const jsonLd = metadata.product
+  ? { ...metadata.jsonLd, image: socialImage }
+  : metadata.jsonLd;
 
-const faviconSvg = await getImage({ src: faviconSvgSrc, format: 'svg' });
 const appleTouchIcon = await getImage({
   src: faviconSrc,
   width: 180,
@@ -35,10 +41,7 @@ const appleTouchIcon = await getImage({
 
 <title>{metadata.title}</title>
 {/* JSON-LD structured data: https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data */}
-<script
-  type="application/ld+json"
-  set:html={JSON.stringify(metadata.jsonLd)}
-></script>
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
 <meta charset="utf-8" />
 <meta content={metadata.description} name="description" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -53,9 +56,12 @@ const appleTouchIcon = await getImage({
 <meta property="og:site_name" content={SITE.title} />
 <meta property="og:description" content={metadata.description} />
 <meta property="og:image" content={socialImage} />
-<meta content="1200" property="og:image:width" />
-<meta content="600" property="og:image:height" />
+<meta content={String(socialWidth)} property="og:image:width" />
+<meta content={String(socialHeight)} property="og:image:height" />
 <meta content="image/png" property="og:image:type" />
+{metadata.product && (
+  <meta property="og:image:alt" content={metadata.product.alt} />
+)}
 
 {/* Twitter Meta Tags */}
 <meta name="twitter:card" content="summary_large_image" />
@@ -68,7 +74,6 @@ const appleTouchIcon = await getImage({
 <link rel="manifest" href="/manifest.json" />
 <link rel="sitemap" href="/sitemap-index.xml" />
 <link href="/favicon.ico" rel="icon" sizes="any" type="image/x-icon" />
-<link href={faviconSvg.src} rel="icon" type="image/svg+xml" sizes="any" />
 <meta name="mobile-web-app-capable" content="yes" />
 <link href={appleTouchIcon.src} rel="apple-touch-icon" />
 <link href={appleTouchIcon.src} rel="shortcut icon" />

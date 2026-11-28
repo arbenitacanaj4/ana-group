@@ -1,11 +1,18 @@
-import { SITE } from '@data/constants';
+import type { ImageMetadata } from 'astro';
+import { COMPANY, SITE } from '@data/constants';
 import { copy } from '@/copy';
+
+export interface ProductMetadata {
+  image: ImageMetadata;
+  alt: string;
+  category: string;
+}
 
 interface PageMetadataInput {
   url: URL;
   title?: string;
   description?: string;
-  product?: boolean;
+  product?: ProductMetadata;
   noIndex?: boolean;
 }
 
@@ -15,10 +22,10 @@ export function buildPageMetadata({
   url,
   title,
   description = copy.site.description,
-  product = false,
+  product,
   noIndex = false,
 }: PageMetadataInput) {
-  const pageTitle = title ? `${title} | ${SITE.title}` : SITE.title;
+  const pageTitle = title ? title + ' | ' + SITE.title : SITE.title;
   const canonical = new URL(url.pathname, url.origin).href;
 
   return {
@@ -26,6 +33,7 @@ export function buildPageMetadata({
     description,
     canonical,
     noIndex,
+    product,
     jsonLd: {
       '@context': 'https://schema.org',
       '@type': product ? 'Product' : 'WebPage',
@@ -33,12 +41,34 @@ export function buildPageMetadata({
       url: canonical,
       name: title ?? SITE.title,
       description,
-      inLanguage: product ? 'en' : SITE.lang,
-      ...(!product && {
-        isPartOf: {
-          '@type': 'WebSite',
+      inLanguage: SITE.lang,
+      ...(product
+        ? { category: product.category }
+        : {
+            isPartOf: {
+              '@type': 'WebSite',
+              name: SITE.title,
+              url: url.origin + '/',
+            },
+          }),
+      ...(url.pathname === '/' && {
+        about: {
+          '@type': 'Organization',
           name: SITE.title,
-          url: url.origin + '/',
+          url: canonical,
+          email: COMPANY.email,
+          telephone: COMPANY.phones.map(phone => phone.number),
+          areaServed: COMPANY.markets.map(({ name }) => ({
+            '@type': 'Country',
+            name,
+          })),
+          sameAs: COMPANY.socials.map(profile => profile.url),
+          address: {
+            '@type': 'PostalAddress',
+            addressLocality: COMPANY.address.city,
+            postalCode: COMPANY.address.postalCode,
+            addressCountry: COMPANY.address.countryCode,
+          },
         },
       }),
     },
