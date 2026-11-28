@@ -4,7 +4,6 @@
     "paths": {
       "@/*": ["./src/*"],
       "@components/*": ["./src/components/*"],
-      "@content/*": ["./src/content/*"],
       "@data/*": ["./src/data_files/*"],
       "@images/*": ["./src/images/*"],
       "@scripts/*": ["./src/assets/scripts/*"],

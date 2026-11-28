@@ -1,104 +1,204 @@
 ---
 import MainLayout from '@/layouts/MainLayout.astro';
 import HeroSection from '@components/sections/landing/HeroSection.astro';
-import HeroSectionAlt from '@components/sections/landing/HeroSectionAlt.astro';
-import ClientsSection from '@components/sections/landing/ClientsSection.astro';
-import FeaturesGeneral from '@components/sections/features/FeaturesGeneral.astro';
-import FeaturesNavs from '@components/sections/features/FeaturesNavs.astro';
-import TestimonialsSection from '@components/sections/testimonials/TestimonialsSection.astro';
-import PricingSection from '@components/sections/pricing/PricingSection.astro';
-import FAQ from '@components/sections/misc/FAQ.astro';
+import AlternatingSection from '@components/ui/blocks/AlternatingSection.astro';
+import IconBlock from '@components/ui/blocks/IconBlock.astro';
+import CardProduct from '@components/ui/cards/CardProduct.astro';
+import PrimaryCTA from '@components/ui/buttons/PrimaryCTA.astro';
+import SecondaryCTA from '@components/ui/buttons/SecondaryCTA.astro';
 import heroImage from '@images/hero-image.avif';
-import featureImage from '@images/features-image.avif';
-import construction from '@images/construction-image.avif';
-import tools from '@images/automated-tools.avif';
-import dashboard from '@images/dashboard-image.avif';
-import { partnersData } from '@data/constants';
-import { getCopy } from '@/copy';
-import { localePath, type MarketingLocale } from '@utils/locale';
+import suppliesImage from '@images/home/hygiene-supplies.webp';
+import hospitalityImage from '@images/home/hospitality-interior.webp';
+import { getProducts } from '@utils/content';
+import { copy } from '@/copy';
 
-/** The home page in one locale. Copy comes from the locale's copy table. */
-interface Props {
-  locale: MarketingLocale;
-}
-
-const { locale } = Astro.props;
-const t = getCopy(locale);
-const copy = t.home;
-
-
-const testimonials = copy.testimonials.quotes.map(quote => ({
-  ...quote,
-  avatarSrc:
-    'https://images.unsplash.com/photo-1593104547489-5cfb3839a3b5?q=80&w=1453&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D8&auto=format&fit=facearea&facepad=2&w=320&h=320&q=80',
-}));
+const {
+  hero,
+  categories,
+  introduction,
+  featured,
+  industries,
+  strengths,
+  contact,
+  imageCaption,
+} = copy.home;
+const featuredProducts = (await getProducts()).slice(0, 4);
 ---
 
 <MainLayout>
-
-
   <HeroSection
-    title={copy.hero.title}
-    subTitle={copy.hero.subTitle}
-    primaryBtn={copy.hero.primaryBtn}
-    primaryBtnURL={localePath(locale, '/products')}
-    secondaryBtn={copy.hero.secondaryBtn}
-    secondaryBtnURL={localePath(locale, '/contact')}
+    title={hero.title}
+    subTitle={hero.subTitle}
+    primaryBtn={hero.primaryBtn}
+    primaryBtnURL="#produktet"
+    secondaryBtn={hero.secondaryBtn}
+    secondaryBtnURL="/contact/"
     src={heroImage}
-    alt={copy.hero.imageAlt}
+    alt={hero.imageAlt}
   />
 
-  <ClientsSection
-    title={copy.clients.title}
-    subTitle={copy.clients.subTitle}
-    partners={partnersData}
-  />
+  <section
+    id="kategorite"
+    aria-labelledby="kategorite-title"
+    class="mx-auto max-w-7xl px-4 pt-6 pb-12 sm:px-6 lg:px-8 lg:pt-10 lg:pb-16"
+  >
+    <h2
+      id="kategorite-title"
+      class="text-2xl font-bold tracking-tight text-brand-primary sm:text-3xl dark:text-white"
+    >
+      {categories.title}
+    </h2>
+    <ul class="mt-6 grid gap-3 md:grid-cols-3 lg:gap-5">
+      {categories.items.map(item => (
+        <li class="rounded-2xl border border-brand-light/40 bg-white p-5 lg:p-6 dark:border-brand-light/20 dark:bg-neutral-900">
+          <IconBlock {...item} />
+        </li>
+      ))}
+    </ul>
+  </section>
 
-  <FeaturesGeneral
-    title={copy.featuresGeneral.title}
-    subTitle={copy.featuresGeneral.subTitle}
-    src={featureImage}
-    alt={copy.featuresGeneral.imageAlt}
-    features={t.data.features}
-  />
+  <AlternatingSection
+    id="rreth-nesh"
+    title={introduction.title}
+    description={copy.about.description}
+    image={suppliesImage}
+    alt={introduction.imageAlt}
+    caption={imageCaption}
+  >
+    <div class="mt-7">
+      <SecondaryCTA title={introduction.link} url="/about/" />
+    </div>
+  </AlternatingSection>
 
-  <FeaturesNavs
-    title={copy.featuresNavs.title}
-    tabs={[
-      {
-        ...copy.featuresNavs.tabs.tools,
-        svg: 'tools',
-        src: tools,
-        first: true,
-      },
-      {
-        ...copy.featuresNavs.tabs.dashboard,
-        svg: 'dashboard',
-        src: dashboard,
-        second: true,
-      },
-      {
-        ...copy.featuresNavs.tabs.features,
-        svg: 'house',
-        src: construction,
-      },
-    ]}
-  />
+  <section
+    id="produktet"
+    aria-labelledby="produktet-title"
+    tabindex="-1"
+    class="mx-auto my-10 max-w-7xl rounded-3xl border border-brand-light/30 bg-white px-4 py-9 sm:px-8 lg:py-12 dark:border-brand-light/20 dark:bg-neutral-900"
+  >
+    <div class="mb-7 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <h2
+          id="produktet-title"
+          class="text-3xl font-bold tracking-tight text-brand-primary sm:text-4xl dark:text-white"
+        >
+          {featured.title}
+        </h2>
+        <p class="mt-3 text-neutral-700 dark:text-neutral-300">
+          {copy.products.sampleNotice}
+        </p>
+      </div>
+      <PrimaryCTA title={featured.link} url="/products/" />
+    </div>
+    <div
+      class:list={[
+        'grid gap-4 lg:gap-6',
+        featuredProducts.length >= 2 && 'sm:grid-cols-2',
+        featuredProducts.length > 2 && 'md:grid-cols-3',
+      ]}
+    >
+      {featuredProducts.map((product, index) => (
+        <CardProduct
+          product={product}
+          wide={featuredProducts.length === 4 && (index === 1 || index === 2)}
+        />
+      ))}
+    </div>
+  </section>
 
-  <TestimonialsSection
-    title={copy.testimonials.title}
-    subTitle={copy.testimonials.subTitle}
-    testimonials={testimonials}
-    statistics={copy.testimonials.statistics}
-  />
+  <AlternatingSection
+    id="industrite"
+    title={industries.title}
+    description={industries.description}
+    image={hospitalityImage}
+    alt={industries.imageAlt}
+    caption={imageCaption}
+    imageFirst
+  >
+    <ul class="mt-6 divide-y divide-brand-light/30 border-y border-brand-light/30">
+      {industries.examples.map(industry => (
+        <li class="py-3 font-medium text-brand-primary dark:text-brand-light">
+          {industry}
+        </li>
+      ))}
+    </ul>
+  </AlternatingSection>
 
-  <PricingSection pricing={t.data.pricing} />
+  <section
+    id="pikat-e-forta"
+    aria-labelledby="pikat-e-forta-title"
+    class="mx-auto my-10 max-w-7xl rounded-3xl bg-brand-light/15 px-5 py-10 sm:px-8 lg:px-12 lg:py-14 dark:bg-brand-primary/55"
+  >
+    <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-14">
+      <h2
+        id="pikat-e-forta-title"
+        class="text-3xl font-bold tracking-tight text-balance text-brand-primary sm:text-4xl dark:text-white"
+      >
+        {strengths.title}
+      </h2>
+      <ul class="grid gap-7">
+        {strengths.items.map(item => (
+          <li>
+            <IconBlock {...item} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
 
-  <FAQ title={copy.faqTitle} faqs={t.data.faqs} />
-
-  <HeroSectionAlt
-    title={copy.heroAlt.title}
-    subTitle={copy.heroAlt.subTitle}
-    url="https://github.com/mearashadowfax/ScrewFast"
-  />
+  <section
+    id="kontakti"
+    aria-labelledby="kontakti-title"
+    class="mx-auto mt-16 mb-12 max-w-7xl px-4 sm:px-6 lg:mt-24 lg:px-8"
+  >
+    <div class="relative isolate overflow-hidden rounded-3xl bg-brand-primary px-5 py-12 text-center text-white sm:px-10 sm:py-16 lg:py-20">
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute -top-42 -right-22 -z-10 size-100 rounded-full border border-brand-light/20 shadow-[0_0_0_40px_var(--color-brand-accent)] opacity-40"
+      ></div>
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute -bottom-50 -left-25 -z-10 size-92 rounded-full border-36 border-brand-light/10"
+      ></div>
+      <h2
+        id="kontakti-title"
+        class="mx-auto max-w-2xl text-3xl font-bold tracking-tight text-balance sm:text-4xl lg:text-5xl"
+      >
+        {contact.title}
+      </h2>
+      <p class="mx-auto mt-4 max-w-xl text-lg text-pretty text-brand-surface">
+        {contact.description}
+      </p>
+      <div class="mt-7">
+        <SecondaryCTA title={contact.link} url="/contact/" />
+      </div>
+    </div>
+  </section>
 </MainLayout>
+
+<script>
+  if (
+    'IntersectionObserver' in window &&
+    window.matchMedia('(prefers-reduced-motion: no-preference)').matches
+  ) {
+    const observer = new IntersectionObserver(
+      entries => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.animate(
+            [
+              { opacity: 0.8, transform: 'translateY(12px)' },
+              { opacity: 1, transform: 'translateY(0)' },
+            ],
+            { duration: 420, easing: 'ease-out' }
+          );
+          observer.unobserve(entry.target);
+        }
+      },
+      { threshold: 0.15 }
+    );
+    document
+      .querySelectorAll('[data-home-reveal]')
+      .forEach(element => observer.observe(element));
+  }
+</script>

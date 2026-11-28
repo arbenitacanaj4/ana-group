@@ -3,29 +3,60 @@ import Icon from '@components/ui/icons/Icon.astro';
 
 /** Hamburger / close button that collapses the navbar on small screens. */
 interface Props {
-  /** id of the `.hs-collapse` element it toggles. */
+  /** ID of the navigation region this button controls. */
   target: string;
 }
 
 const { target } = Astro.props;
-const { copy: t } = Astro.locals;
+import { copy } from '@/copy';
 ---
 
 <div class="mr-5 ml-auto md:hidden">
   <button
     type="button"
-    class="hs-collapse-toggle flex h-8 w-8 items-center justify-center rounded-full text-sm font-bold text-neutral-600 transition duration-300 hover:bg-neutral-200 disabled:pointer-events-none disabled:opacity-50 dark:text-neutral-400 dark:hover:bg-neutral-700 dark:focus:outline-hidden"
-    data-hs-collapse={`#${target}`}
+    class="group flex h-8 w-8 items-center justify-center rounded-full text-sm font-bold text-neutral-600 transition duration-300 hover:bg-neutral-200 disabled:pointer-events-none disabled:opacity-50 dark:text-neutral-400 dark:hover:bg-neutral-700 outline-hidden ring-brand-accent focus-visible:ring-3 dark:ring-brand-light"
+    data-nav-toggle
+    aria-expanded="false"
     aria-controls={target}
-    aria-label={t.layout.toggleNavigation}
+    aria-label={copy.layout.toggleNavigation}
   >
     <Icon
       name="menu"
-      class="hs-collapse-open:hidden h-[1.25rem] w-[1.25rem] shrink-0"
+      class="group-aria-expanded:hidden h-[1.25rem] w-[1.25rem] shrink-0"
     />
     <Icon
       name="close"
-      class="hs-collapse-open:block hidden h-[1.25rem] w-[1.25rem] shrink-0"
+      class="group-aria-expanded:block hidden h-[1.25rem] w-[1.25rem] shrink-0"
     />
   </button>
 </div>
+
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>(
+    '[data-nav-toggle]'
+  )) {
+    const target = document.getElementById(
+      button.getAttribute('aria-controls') ?? ''
+    );
+    if (!target) continue;
+
+    function setExpanded(expanded: boolean) {
+      button.setAttribute('aria-expanded', String(expanded));
+      target?.classList.toggle('hidden', !expanded);
+    }
+
+    button.addEventListener('click', () =>
+      setExpanded(button.getAttribute('aria-expanded') !== 'true')
+    );
+    button.closest('nav')?.addEventListener('keydown', event => {
+      if (
+        event.key === 'Escape' &&
+        button.getAttribute('aria-expanded') === 'true' &&
+        button.getClientRects().length
+      ) {
+        setExpanded(false);
+        button.focus();
+      }
+    });
+  }
+</script>

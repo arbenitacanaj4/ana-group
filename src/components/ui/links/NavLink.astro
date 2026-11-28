@@ -1,7 +1,8 @@
 ---
 // Destructure the properties from Astro.props
 const { url, name } = Astro.props;
-const isCurrent = Astro.url.pathname.replace(/\/$/, '') === url.replace(/\/$/, '');
+const isCurrent =
+  Astro.url.pathname.replace(/\/$/, '') === url.replace(/\/$/, '');
 
 // Define TypeScript interface for the properties
 interface Props {
@@ -11,7 +12,6 @@ interface Props {
 ---
 
 <a
-  id={url === '/' ? 'home' : url.replace('/', '')}
   href={url}
   data-astro-prefetch
   aria-current={isCurrent ? 'page' : undefined}

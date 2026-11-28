@@ -1,17 +1,16 @@
 ---
 import Icon from '@components/ui/icons/Icon.astro';
 
-const { copy: t } = Astro.locals;
+import { copy } from '@/copy';
 ---
 
 {/* Dark Theme Toggle Button */}
 {/* This button is shown when the light theme is active, and when clicked, it switches the theme to dark */}
 <button
   type="button"
-  aria-label={t.layout.darkTheme}
-  title={t.layout.toggleTheme}
-  class="hs-dark-mode group hs-dark-mode-active:hidden flex h-8 w-8 items-center justify-center rounded-full font-medium text-neutral-600 ring-brand-accent outline-hidden focus-visible:ring-3 transition duration-300 hover:bg-neutral-200 hover:text-brand-primary dark:text-neutral-400 dark:ring-brand-light dark:hover:text-brand-light dark:focus:outline-hidden"
-  data-hs-theme-click-value="dark"
+  aria-label={copy.layout.darkTheme}
+  class="flex dark:hidden h-8 w-8 items-center justify-center rounded-full font-medium text-neutral-600 ring-brand-accent outline-hidden focus-visible:ring-3 transition duration-300 hover:bg-neutral-200 hover:text-brand-primary dark:text-neutral-400 dark:ring-brand-light dark:hover:text-brand-light dark:focus:outline-hidden"
+  data-theme-choice="dark"
 >
   <Icon name="moon" class="size-4 shrink-0" />
 </button>
@@ -19,10 +18,31 @@ const { copy: t } = Astro.locals;
 {/* This button is hidden by default and only appears when the dark theme is active, when clicked, it switches to the light theme */}
 <button
   type="button"
-  aria-label={t.layout.lightTheme}
-  title={t.layout.toggleTheme}
-  class="hs-dark-mode group hs-dark-mode-active:flex hidden h-8 w-8 items-center justify-center rounded-full font-medium text-neutral-600 ring-brand-accent outline-hidden focus-visible:ring-3 transition duration-300 hover:text-brand-primary dark:text-neutral-400 dark:ring-brand-light dark:hover:bg-neutral-700 dark:hover:text-brand-light dark:focus:outline-hidden"
-  data-hs-theme-click-value="default"
+  aria-label={copy.layout.lightTheme}
+  class="hidden dark:flex h-8 w-8 items-center justify-center rounded-full font-medium text-neutral-600 ring-brand-accent outline-hidden focus-visible:ring-3 transition duration-300 hover:text-brand-primary dark:text-neutral-400 dark:ring-brand-light dark:hover:bg-neutral-700 dark:hover:text-brand-light dark:focus:outline-hidden"
+  data-theme-choice="light"
 >
   <Icon name="sun" class="size-4.5 shrink-0" />
 </button>
+
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>(
+    '[data-theme-choice]'
+  )) {
+    button.addEventListener('click', () => {
+      const theme = button.dataset.themeChoice;
+      document.documentElement.classList.toggle('dark', theme === 'dark');
+      try {
+        localStorage.setItem('hs_theme', theme === 'dark' ? 'dark' : 'light');
+      } catch {
+        // The current page still switches themes when storage is blocked.
+      }
+      const nextChoice = theme === 'dark' ? 'light' : 'dark';
+      button.parentElement
+        ?.querySelector<HTMLButtonElement>(
+          `[data-theme-choice="${nextChoice}"]`
+        )
+        ?.focus();
+    });
+  }
+</script>

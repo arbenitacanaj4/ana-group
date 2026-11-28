@@ -1,5 +1,7 @@
 ---
-const { label = Astro.locals.copy.forms.email, id } = Astro.props;
+import { copy } from '@/copy';
+
+const { label = copy.contact.email, id } = Astro.props;
 
 interface Props {
   label?: string;

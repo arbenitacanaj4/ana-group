@@ -1,23 +1,12 @@
 ---
 import MainLayout from '@/layouts/MainLayout.astro';
 import PrimaryCTA from '@components/ui/buttons/PrimaryCTA.astro';
-import { getCopy } from '@/copy';
-import { localePath, type MarketingLocale } from '@utils/locale';
+import { copy as siteCopy } from '@/copy';
 
-/**
- * The 404 page in one locale. Static output can only serve one `404.html`
- * (the English one); `/fr/404/` is built as well so the host can rewrite
- * missing `/fr/…` paths to it (see `vercel.json` and the README).
- */
-interface Props {
-  locale: MarketingLocale;
-}
-
-const { locale } = Astro.props;
-const copy = getCopy(locale).notFound;
+const copy = siteCopy.notFound;
 ---
 
-<MainLayout title={copy.title} hideFooter>
+<MainLayout title={copy.title} noIndex hideFooter>
   <section class="min-h-[calc(100svh-5.5rem)]" aria-labelledby="subtitle">
     <div class="pointer-events-none fixed inset-0 z-10 grid place-content-center px-4">
       <div class="pointer-events-auto mx-auto max-w-(--breakpoint-sm) text-center">
@@ -28,7 +17,7 @@ const copy = getCopy(locale).notFound;
           id="subtitle"
           class="mb-4 text-3xl font-bold tracking-tight text-balance text-neutral-700 md:text-4xl dark:text-neutral-300"
         >
-          {copy.subTitle}
+          {copy.title}
         </p>
         <p
           id="content"
@@ -37,17 +26,8 @@ const copy = getCopy(locale).notFound;
           {copy.content}
         </p>
         <div class="flex flex-wrap items-center justify-center gap-3">
-          <PrimaryCTA
-            title={copy.goHome}
-            url={localePath(locale)}
-            variant="soft"
-            noArrow
-          />
-          <PrimaryCTA
-            title={copy.goBack}
-            id="go-back"
-            data-home={localePath(locale)}
-          />
+          <PrimaryCTA title={copy.goHome} url="/" variant="soft" noArrow />
+          <PrimaryCTA title={copy.goBack} id="go-back" />
         </div>
       </div>
     </div>
@@ -60,7 +40,7 @@ const copy = getCopy(locale).notFound;
     if (window.history.length > 1) {
       history.back();
     } else {
-      window.location.href = goBackButton.dataset.home ?? '/';
+      window.location.href = '/';
     }
   });
 </script>

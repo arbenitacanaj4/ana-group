@@ -45,14 +45,14 @@ export const GET: APIRoute = async () => {
   );
 
   const manifest = {
-    short_name: 'ScrewFast',
-    name: 'ScrewFast',
+    short_name: SITE.title,
+    name: SITE.title,
     icons,
     display: 'minimal-ui',
     id: '/',
     start_url: '/',
     theme_color: SITE.themeColor,
-    background_color: '#262626',
+    background_color: '#F4F7FA',
   };
 
   return new Response(JSON.stringify(manifest));
