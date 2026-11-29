@@ -142,6 +142,9 @@ function assertContactDetails(region, label) {
 }
 
 try {
+  const origin = new URL(
+    process.env.SITE_URL?.trim() || 'https://ana-group.ksweb.workers.dev'
+  ).origin;
   assert.deepEqual(
     await readFile(resolve(DIST, 'LICENSE')),
     await readFile(new URL('../LICENSE', import.meta.url)),
@@ -155,8 +158,28 @@ try {
     assert.ok(!html.includes('hreflang='), path);
     const canonical = html.match(/rel="canonical" href="([^"]+)"/)?.[1];
     assert.ok(canonical, path);
-    assert.equal(new URL(canonical).pathname, path);
+    assert.equal(canonical, new URL(path, origin).href);
     canonicals.push(canonical);
+    for (const property of ['og:url', 'twitter:url']) {
+      assert.ok(
+        html.includes(`property="${property}" content="${canonical}"`),
+        path + ': ' + property
+      );
+    }
+    const social = html.match(/property="og:image" content="([^"]+)"/)?.[1];
+    assert.ok(social, path + ': Open Graph image');
+    assert.equal(new URL(social).origin, origin);
+    assert.ok(html.includes(`name="twitter:image" content="${social}"`), path);
+
+    const jsonLdText = html.match(
+      /<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/
+    )?.[1];
+    assert.ok(jsonLdText, path + ': structured data');
+    const jsonLd = JSON.parse(jsonLdText);
+    assert.equal(jsonLd['@id'], canonical);
+    assert.equal(jsonLd.url, canonical);
+    if (products.includes(path)) assert.equal(jsonLd.image, social);
+    else assert.equal(jsonLd.isPartOf.url, origin + '/');
     assert.doesNotMatch(html, /<form\b/i, path + ': contact forms removed');
     const footer = html.match(/<footer\b[\s\S]*?<\/footer>/)?.[0];
     assertContactDetails(footer, path + ' footer');
@@ -266,13 +289,10 @@ try {
         /<section\b[^>]*id="kontakti"[^>]*>[\s\S]*?<\/section>/
       )?.[0];
       assertContactDetails(contactSection, 'Homepage contact section');
-      const jsonLd = html.match(
-        /<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/
-      )?.[1];
-      assert.ok(jsonLd, 'Homepage structured data');
-      const organization = JSON.parse(jsonLd).about;
+      const organization = jsonLd.about;
+      assert.equal(organization.url, canonical);
       const logo = new URL(organization.logo);
-      assert.equal(logo.origin, new URL(canonical).origin);
+      assert.equal(logo.origin, origin);
       await request(logo.pathname);
       assert.deepEqual(
         organization.sameAs,
@@ -340,7 +360,6 @@ try {
         path
       );
       await request(image);
-      const social = html.match(/property="og:image" content="([^"]+)"/)?.[1];
       assert.ok(
         social?.includes(catalogueImages.get(path)),
         'Product Open Graph image: ' + path
@@ -374,9 +393,6 @@ try {
 
   const sitemap = await (await request('/sitemap-index.xml')).text();
   const entries = [];
-  const origins = new Set(canonicals.map(url => new URL(url).origin));
-  assert.equal(origins.size, 1);
-  const origin = [...origins][0];
   for (const file of xmlLocations(sitemap)) {
     assert.equal(new URL(file).origin, origin);
     entries.push(
@@ -396,7 +412,16 @@ try {
   );
   await request('/favicon.ico');
 
-  const files = await Array.fromAsync(glob('**/*.html', { cwd: DIST }));
+  const verificationFile = 'google647c8d2ba086f4a0.html';
+  const verification = await request('/' + verificationFile);
+  assert.deepEqual(
+    Buffer.from(await verification.arrayBuffer()),
+    await readFile(new URL('../public/' + verificationFile, import.meta.url)),
+    'The Google verification file is served byte for byte'
+  );
+  const files = (
+    await Array.fromAsync(glob('**/*.html', { cwd: DIST }))
+  ).filter(file => file !== verificationFile);
   assert.equal(
     files.length,
     routes.length + 1,

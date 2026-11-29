@@ -9,6 +9,9 @@ dist/
 .astro/
 .vercel/
 
+# Google Search Console requires the original verification file contents.
+public/google647c8d2ba086f4a0.html
+
 # env / OS
 .env
 .env.*

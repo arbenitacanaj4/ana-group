@@ -1,4 +1,5 @@
 import fs from 'node:fs/promises';
+import { basename } from 'node:path';
 import { minify } from 'html-minifier-terser';
 
 // Prefer Vercel adapter output when present; otherwise minify Astro's default `dist/`.
@@ -23,7 +24,9 @@ if (!path) {
   process.exit(0);
 }
 
-const files = await Array.fromAsync(fs.glob(`${path}/**/*.html`));
+const files = (await Array.fromAsync(fs.glob(`${path}/**/*.html`))).filter(
+  file => basename(file) !== 'google647c8d2ba086f4a0.html'
+);
 if (files.length === 0) {
   console.log(`No HTML files found under ${path}.`);
   process.exit(0);
